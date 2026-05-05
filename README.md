@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Gastechca — sitio marketing
 
-## Getting Started
+Landing corporativa (Next.js App Router, TypeScript, Tailwind CSS v4) para **Gastechca**: Microsoft Dynamics GP, consultoría y soluciones tecnológicas. Idioma principal: español; conmutador ES/EN preparado para ampliar textos.
 
-First, run the development server:
+## Desarrollo local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrir [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Producción
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Despliegue en Vercel
 
-To learn more about Next.js, take a look at the following resources:
+1. Subir el repositorio a GitHub/GitLab/Bitbucket (o usar `vercel link` con la CLI).
+2. En [Vercel](https://vercel.com), **Add New Project** e importar el repo.
+3. **Framework Preset**: Next.js (detectado automáticamente).
+4. **Root Directory**: la carpeta del proyecto (si el repo solo contiene este sitio, raíz `.`).
+5. Variables de entorno: no son obligatorias para el formulario básico (`/api/contact` valida y responde OK; en producción puedes conectar email con Resend/SendGrid/etc.).
+6. Deploy. Vercel ejecutará `npm run build` por defecto.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Dominio
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+En el proyecto Vercel: **Settings → Domains** y añadir `gastechca.com` (o el dominio que corresponda), siguiendo los registros DNS que indique Vercel.
 
-## Deploy on Vercel
+## Rutas
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Ruta | Descripción |
+|------|-------------|
+| `/` | Landing con anclas `#inicio`, `#nosotros`, `#divisiones`, `#productos`, `#dynamics-gp`, `#clientes`, `#precios`, `#contacto` |
+| `/blog` | Placeholder “Próximamente” |
+| `/gracias` | Tras envío exitoso del formulario |
+| `POST /api/contact` | Recibe JSON `{ name, email, subject, message }` |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Estructura útil
+
+- `src/content/site.ts` — copy y preparación i18n
+- `src/components/` — cabecera, pie y secciones
+- `src/context/LangContext.tsx` — idioma ES/EN en cliente
